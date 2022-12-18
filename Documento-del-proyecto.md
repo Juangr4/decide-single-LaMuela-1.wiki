@@ -67,20 +67,32 @@ El sistema de ha dividido en 6 funcionalidades base. Estas son:
 
 ## Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
 
-### Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
-Para la gestión y organización del proyecto, se ha elegido un tipo de organización basada en un disctador benevolente, una persona de nuestro grupo a tomado la iniciativa y se ha encargado, de organizar las reuniones, indicar las tareas que devia realizar cada miembro del equipo y si fuera necesario, revisar el trabajo necesarío de cada uno.
+### Organización
 
-Para poder llevar a cabo un análisis continuo del código y del estado de las pruebas, usaremos la herramienta SonarCloud, que previamente habiamos vinculado a nuestro repositorio de GitHub y que analiza cada pull-request que se haga hacia la rama master.
+Para la organización del proyecto hemos usado un modelo basado en grupos jerárquicos donde una persona tenia más poder que el resto. Esta persona de nuestro grupo es el que ha tomado la iniciativa y se ha encargado de organizar las reuniones, indicar las tareas que debia realizar cada miembro del equipo y, si fuera necesario, revisar el trabajo de los demás miembros.
 
-Para el seguimiento de las horas invertidas en el trabajo hemos utilizado toggl track, donde cada mienbro del equipo, puede crear su propio project y añadir las tareas que realiza. Miede el tiempo de cada tarea con un temporizador que tiene incorporado, además tiene una extensión con github, que facilita su uso.
+### Calidad del código
 
-Para la comunicación del equipo, hemos usado principalmente Discord, todas las reuninoes del equipo se han realizado através de está aplicación. 
-Para una comunicación más cercana y acordar los dias y las horas de las reuniones, se ha usado la aplicación de WhatsApp, está además, ha servido para discutir y arreglar pequeños error y modificaciones.
+La gestión de la calidad del código la hemos medido utilizando SonarCloud. Este ha sido integrado usando Github Actions para que se lancen análisis por cada _pull request_ y cada vez que se suba algo a _master_.
+
+### Comunicación
+
+Para la comunicación del equipo, hemos usado principalmente Discord, todas las reuniones del equipo se han realizado a través de esta aplicación.
+Para una comunicación más cercana y para poder acordar dias y horas de las diferentes reuniones, se ha usado la aplicación de WhatsApp, la cual, ha servido para discutir y arreglar pequeños error y modificaciones del propio proyecto.
 
 Para realizar la documentación, hemos utilizado las herramienta Google Drive, que nos ha permitido crear los diferentes documentos y trabajar en un mismo documento de forma coletiva y síncrona. Estos documentos compartidos an evitado posibles error y solapamiento en las versiones.
 
-Hemos usado Github como sistema de control de versiones, este nos ha permitido no solo albergar el código, sino también registrar los cambios que se an realizado. De esta forma, hemos tenemos un control de los commits y sabemos el avance de cada miembro en el proyecto.
-Para la organización de las ramas, se ha creado una rama padre llamada master. Cada miembro del equipo tenia que crear una rama por cada issue que se le asignara. La issues se dividian en 3 tipos diferentes: [TASK],[FEATURE],[BUG], después, dependiendo del tipo de issue, se asignará un nombre a la rama, siendo la primera parabra de su nombre uno de este tipo:
+### Gestión del código
+
+Hemos utilizado git junto con Github para gestionar el control de versiones. De esta forma, no solo tenemos un repositorio donde albergar el código, sino que tambien queda un registro de los cambios que se han ido realizando al mismo.
+
+### Gestión de ramas
+
+El repositorio tiene una rama principal (_master_), la cual tiene la aplicación con la última versión disponible operativa.
+
+Para poder añadir nuevas funcionalidades, existe una política de ramas.
+Según la misma, cuando se desea realizar una issue, la nueva rama debe heredar el nombre de la issue de tal forma que sea relacionable con la misma. El comienzo de la rama ha de comenzar por una de las siguientes palabras en función del objetivo de la issue a realizar.
+
 - feat: (new feature).
 - fix: (bug fix).
 - docs: (changes to documentation).
@@ -89,35 +101,44 @@ Para la organización de las ramas, se ha creado una rama padre llamada master. 
 - test: (adding missing tests, refactoring tests; no production code change).
 - chore: (updating grunt tasks etc; no production code change).
 
-Para la realización de un commit, se ha seguido la política karma, que contiene el siguente formato:
+Un ejemplo para la creación de una rama:
+
+- Si tenemos una issue de tipo FEATURE, entonces tendremos que crear una rama con el siguiente nombre:
+  `feat_<nombre_de_la_issue>`
+
+### Política de commits
+
+En la realización del proyecto se ha seguido la política de [Karma](http://karma-runner.github.io/0.10/dev/git-commit-msg.html). La plantilla es la siguiente:
+
+```
 <type>: <subject>
 
 <body>
+```
 
-<footer>
-Type values:
-feat (new feature)
-fix (bug fix)
-docs (changes to documentation)
-style (formatting, missing semi colons, etc; no code change)
-refactor (refactoring production code)
-test (adding missing tests, refactoring tests; no production code change)
-chore (updating grunt tasks etc; no production code change)
+Los tipos permitidos son exactamente los mismos que en la política de ramas.
 
-Message body:
-- Usamos imperativos, descriviendo no que archivos se an cambiado, sino que se a cambiado, o que se ha gregado.
+Para el cuerpo del commit hay que seguir tambien cierta estructura. Hay que escribir usando imperativo y describiendo lo que se ha cambiado o agregado.
 
-Procederemos a mostrar un ejemplo para la creación de una rama:
-- Si tenemos una issue de tipo FEATURE, entonces tendremos que crear una rama con el siguiente nombre:
- feat_<nombre_de_la_issue>
+Un ejemplo siguiendo la estructura:
 
-Procedemos a mostrar un ejemplo para la creación de un commit:
-- Si tenemos la rama anterios y añadimos un commit, sería de la siguiente manera:
-feat_<nombre_de_la_rama>:
+```
+feat: <nombre_de_la_rama>
 
-Añadida una nueva caracterista para poder votar. 
+- Corrige fallo al iniciar votaciones debido al método startVoting.
+```
 
-Una vez que se realicó una pull request, no se podrá acceptar esta, por parte de la misma persona, que haya subido el commit y solo se aceptara, si con la comprovación de sonarcloud es correcta.
+### Gestión de Issues
+
+Para gestionar la issues, existen 3 plantillas en el repositorio. Estas plantillas son:
+
+- TASK: Se utiliza para crear una tarea genérica de cualquier tipo.
+- FEATURE Request: Se utiliza cuando se quiere hacer una petición de una nueva funcionalidad para el proyecto.
+- BUG: Se utiliza cuando se encuentra cualquier tipo de comportamiento anómalo o inesperado del Bot de Discord.
+
+### Despliegue
+
+La aplicación se despliega de forma automática cuando se sube algo a _master_. El despliegue consiste en generar un contenedor con todo el código funcional y subirlo a [Docker Hub](https://hub.docker.com/). Las información de como utilizarlo puede encontrarse en esta [página](https://hub.docker.com/repository/docker/juangr4/decide-discord).
 
 ## Entorno de desarrollo
 
