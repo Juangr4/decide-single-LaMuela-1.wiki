@@ -65,7 +65,7 @@ El sistema de ha dividido en 6 funcionalidades base. Estas son:
 - **Capacidad de votar**: Esta funcionalidad tiene como objetivo el poder votar en votaciones ya iniciadas. De la misma forma que el resto, todo el sistema debe ser funcional desde el mismo cliente de Discord. Tambien debe respetar el sistema de Censos del que dispone Decide.
 - **Estadisticas**: Funcionalidad encargada de poder mostrar de una forma amigable todas las estadisticas una vez terminada una votación. Para la misma se hara uso de graficas siendo estas una de las mejores opciones disponibles.
 
-## Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
+## Visión global del proceso de desarrollo
 
 ### Organización
 
