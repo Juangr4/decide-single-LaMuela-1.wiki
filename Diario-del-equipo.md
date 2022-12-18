@@ -6,11 +6,11 @@
 
 ## Miembros del grupo:
 
-- [Contreras-Cervantes Santos, Jose María](https://github.com/josconsan1)
+- [Contreras-Cervantes Santos, José María](https://github.com/josconsan1)
 - [Espada Hoyo, Pablo](https://github.com/pabesphoy)
 - [García Ruiz, Juan Antonio](https://github.com/Juangr4)
 - [Rodríguez Rodríguez, Tomás Francisco](https://github.com/tomrodrod)
-- [Vila Pavon, Francisco Javier](https://github.com/fravilpav)
+- [Vila Pavón, Francisco Javier](https://github.com/fravilpav)
 
 # Resumen de total de reuniones empleadas en el equipo
 
