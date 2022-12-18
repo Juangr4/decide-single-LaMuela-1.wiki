@@ -8,11 +8,11 @@
 
 | Miembro                                                                 | Implicación |
 | ----------------------------------------------------------------------- | ----------- |
-| [Contreras-Cervantes Santos, Jose María](https://github.com/josconsan1) | [1-10]      |
-| [Espada Hoyo, Pablo](https://github.com/pabesphoy)                      | [1-10]      |
-| [García Ruiz, Juan Antonio](https://github.com/Juangr4)                 | [1-10]      |
-| [Rodríguez Rodríguez, Tomás Francisco](https://github.com/tomrodrod)    | [1-10]      |
-| [Vila Pavon, Francisco Javier](https://github.com/fravilpav)            | [1-10]      |
+| [Contreras-Cervantes Santos, José María](https://github.com/josconsan1) | 9           |
+| [Espada Hoyo, Pablo](https://github.com/pabesphoy)                      | 8.5         |
+| [García Ruiz, Juan Antonio](https://github.com/Juangr4)                 | 10          |
+| [Rodríguez Rodríguez, Tomás Francisco](https://github.com/tomrodrod)    | 6           |
+| [Vila Pavón, Francisco Javier](https://github.com/fravilpav)            | 8           |
 
 ## Enlaces de interés:
 
