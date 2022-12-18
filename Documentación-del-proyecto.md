@@ -12,7 +12,7 @@
 | [Espada Hoyo, Pablo](https://github.com/pabesphoy)                      | -     | 8       | 23    | 0    | 0      | Estadisticas              |
 | [García Ruiz, Juan Antonio](https://github.com/Juangr4)                 | -     | 22      | 1180  | 0    | 7      | API                       |
 | [Rodríguez Rodríguez, Tomás Francisco](https://github.com/tomrodrod)    | -     | 3       | 39    | 0    | 0      | Creacion de votaciones    |
-| [Vila Pavon, Francisco Javier](https://github.com/fravilpav)            | -     | 18      | 130   | 0    | 2      | Login y poder votar       |
+| [Vila Pavón, Francisco Javier](https://github.com/fravilpav)            | -     | 18      | 130   | 0    | 2      | Login y poder votar       |
 | **TOTAL**                                                               | t-    | t69     | t1387 | t0   | t13    | Bot de Discord con decide |
 
 ## Resumen ejecutivo
